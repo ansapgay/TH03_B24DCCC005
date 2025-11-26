@@ -1,0 +1,69 @@
+/* EditProductPage Styles */
+.edit-product-page {
+  min-height: calc(100vh - 80px);
+  background-color: #f5f6fa;
+  padding: 2rem 1rem;
+}
+
+.edit-product-page .page-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 2rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  border-radius: 8px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.edit-product-page .page-header h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 2rem;
+}
+
+.edit-product-page .page-header p {
+  margin: 0;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.form-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.not-found {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.not-found h2 {
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+}
+
+.not-found .btn-primary {
+  display: inline-block;
+  width: auto;
+  padding: 0.75rem 2rem;
+}
+
+@media (max-width: 768px) {
+  .edit-product-page .page-header {
+    padding: 1.5rem;
+  }
+
+  .edit-product-page .page-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .edit-product-page .page-header p {
+    font-size: 1rem;
+  }
+}
