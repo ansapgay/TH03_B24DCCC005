@@ -7,6 +7,7 @@ export interface Product {
   gia: number;
   soLuong: number;
   moTa: string;
+  hinhAnh: string;
 }
 
 export interface ProductState {

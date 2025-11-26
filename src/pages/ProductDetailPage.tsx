@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useProducts } from '../context/ProductContext';
+import { getCategoryColor } from '../utils/imageUtils';
 import '../styles/ProductDetail.css';
 
 const formatPrice = (price: number): string => {
@@ -34,17 +35,6 @@ export const ProductDetailPage: React.FC = () => {
     }
   };
 
-  const getCategoryColor = (category: string): string => {
-    const colors: Record<string, string> = {
-      'Điện tử': '#3498db',
-      'Quần áo': '#e74c3c',
-      'Đồ ăn': '#f39c12',
-      'Sách': '#9b59b6',
-      'Khác': '#95a5a6'
-    };
-    return colors[category] || '#95a5a6';
-  };
-
   return (
     <div className="product-detail-page">
       <div className="detail-container">
@@ -54,7 +44,16 @@ export const ProductDetailPage: React.FC = () => {
 
         <div className="detail-content">
           <div className="detail-image">
-            <div className="image-placeholder" style={{
+            <img 
+              src={product.hinhAnh} 
+              alt={product.ten}
+              className="detail-product-img"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+                e.currentTarget.parentElement!.classList.add('no-image');
+              }}
+            />
+            <div className="detail-image-fallback" style={{
               backgroundColor: getCategoryColor(product.danhMuc)
             }}>
               {product.danhMuc}

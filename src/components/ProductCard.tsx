@@ -22,7 +22,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onDelete }) =
   return (
     <div className="product-card">
       <div className="product-image">
-        <div className="product-image-placeholder">{product.danhMuc}</div>
+        <img 
+          src={product.hinhAnh} 
+          alt={product.ten}
+          className="product-img"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+            e.currentTarget.parentElement!.classList.add('no-image');
+          }}
+        />
+        <div className="product-image-fallback">{product.danhMuc}</div>
       </div>
       
       <div className="product-info">

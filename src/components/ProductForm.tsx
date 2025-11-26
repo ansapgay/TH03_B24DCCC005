@@ -29,7 +29,8 @@ export const ProductForm: React.FC<ProductFormProps> = ({
       danhMuc: 'Điện tử',
       gia: 0,
       soLuong: 0,
-      moTa: ''
+      moTa: '',
+      hinhAnh: ''
     }
   );
 
@@ -78,6 +79,21 @@ export const ProductForm: React.FC<ProductFormProps> = ({
         ...prev,
         [name]: value
       }));
+    }
+  };
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const result = event.target?.result as string;
+        setFormData(prev => ({
+          ...prev,
+          hinhAnh: result
+        }));
+      };
+      reader.readAsDataURL(file);
     }
   };
 
@@ -184,6 +200,24 @@ export const ProductForm: React.FC<ProductFormProps> = ({
           placeholder="Nhập mô tả sản phẩm"
           rows={4}
         />
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="hinhAnh">Hình ảnh sản phẩm</label>
+        <div className="image-upload-section">
+          <input
+            id="hinhAnh"
+            type="file"
+            accept="image/*"
+            onChange={handleImageChange}
+            className="file-input"
+          />
+          {formData.hinhAnh && (
+            <div className="image-preview">
+              <img src={formData.hinhAnh} alt="Preview" className="preview-img" />
+            </div>
+          )}
+        </div>
       </div>
 
       <div className="form-actions">
