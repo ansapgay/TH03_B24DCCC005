@@ -35,6 +35,13 @@
 - ✔️ Danh mục: Bắt buộc chọn
 - 💬 Hiển thị thông báo lỗi rõ ràng
 
+### 6. **Hình ảnh Sản phẩm** 🎨
+- 🖼️ Tự động tạo ảnh placeholder theo danh mục
+- 📤 Hỗ trợ upload ảnh tùy chỉnh từ máy tính
+- 👁️ Preview ảnh trước khi lưu
+- 💾 Lưu trữ ảnh dưới dạng Base64 data URL
+- 📱 Responsive image display (zoom on hover)
+
 ## Cấu trúc Dự án
 
 ```
@@ -54,6 +61,8 @@ src/
 │   └── ProductContext.tsx
 ├── types/              # TypeScript Types
 │   └── index.ts
+├── utils/              # Utility Functions
+│   └── imageUtils.ts   # Image & placeholder utilities
 ├── styles/             # CSS Styles
 │   ├── App.css
 │   ├── Header.css
@@ -160,16 +169,22 @@ type ProductAction =
 - Tương thích với máy tính để bàn, tablet, mobile
 - Grid layout tự động
 
-## Hình ảnh minh họa (Screenshots)
+### Image Support
+- Canvas-based placeholder image generation
+- Tự động tạo ảnh theo danh mục sản phẩm
+- Hỗ trợ upload ảnh tùy chỉnh (PNG, JPG, GIF, etc.)
+- Preview ảnh trong form trước khi lưu
+- Xử lý lỗi tải ảnh tự động
 
-### Trang chủ
-![HomePage](https://via.placeholder.com/800x600?text=HomePage)
+## Hướng dẫn sử dụng tính năng hình ảnh
 
-### Chi tiết sản phẩm
-![Detail](https://via.placeholder.com/800x600?text=ProductDetail)
+Xem chi tiết tại [`IMAGES.md`](./IMAGES.md)
 
-### Thêm/Chỉnh sửa sản phẩm
-![Form](https://via.placeholder.com/800x600?text=ProductForm)
+### Tóm tắt nhanh
+- **Placeholder tự động**: Mỗi sản phẩm có ảnh placeholder theo danh mục
+- **Upload ảnh**: Click vào ô upload trong form thêm/chỉnh sửa sản phẩm
+- **Preview**: Xem trước ảnh trước khi lưu
+- **Hỗ trợ định dạng**: JPG, PNG, GIF, WebP, etc.
 
 ## Hướng dẫn sử dụng
 
@@ -182,10 +197,12 @@ type ProductAction =
 2. Nhập giá tối thiểu và tối đa
 3. Click "Đặt lại" để xóa bộ lọc
 
-### Thêm sản phẩm
+### Thêm sản phẩm với ảnh
 1. Click nút "+ Thêm sản phẩm" trên header
 2. Điền các thông tin bắt buộc
-3. Click "Thêm sản phẩm" để lưu
+3. **(Tùy chọn)** Chọn ảnh từ máy tính
+4. Xem preview ảnh (nếu chọn)
+5. Click "Thêm sản phẩm" để lưu
 
 ### Chỉnh sửa sản phẩm
 1. Click "Chi tiết" trên sản phẩm
