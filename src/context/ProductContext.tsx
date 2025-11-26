@@ -1,6 +1,5 @@
 import React, { createContext, useReducer, ReactNode } from 'react';
 import { Product, ProductState, ProductAction } from '../types';
-import { generatePlaceholderImage } from '../utils/imageUtils';
 
 const CATEGORY_COLORS: Record<string, string> = {
   'Điện tử': '#3498db',
@@ -10,9 +9,55 @@ const CATEGORY_COLORS: Record<string, string> = {
   'Khác': '#95a5a6'
 };
 
-const createPlaceholderImage = (productName: string, category: string): string => {
-  return generatePlaceholderImage(productName.substring(0, 10), CATEGORY_COLORS[category] || '#95a5a6');
+const createPlaceholderImage = (productName: string, category: string, price?: number): string => {
+  try {
+    const bgColor = CATEGORY_COLORS[category] || '#95a5a6';
+    const darkColor = adjustBrightness(bgColor, -20);
+    
+    const icons: Record<string, string> = {
+      'Điện tử': '📱',
+      'Quần áo': '👕',
+      'Đồ ăn': '🍔',
+      'Sách': '📚',
+      'Khác': '📦'
+    };
+
+    const icon = icons[category] || '📦';
+    const displayPrice = price ? `${(price / 1000000).toFixed(1)}M` : '';
+    
+    const svg = `
+      <svg width="300" height="300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:${bgColor};stop-opacity:1" />
+            <stop offset="100%" style="stop-color:${darkColor};stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <rect width="300" height="300" fill="url(#grad)"/>
+        <text x="150" y="100" font-size="60" text-anchor="middle" dominant-baseline="middle">${icon}</text>
+        <text x="150" y="160" font-size="16" font-weight="bold" fill="white" text-anchor="middle" dominant-baseline="middle" font-family="Arial">
+          ${productName.substring(0, 20)}
+        </text>
+        ${displayPrice ? `<text x="150" y="270" font-size="18" font-weight="bold" fill="#FFD700" text-anchor="middle" dominant-baseline="middle" font-family="Arial">${displayPrice} VND</text>` : ''}
+      </svg>
+    `;
+    
+    const dataUrl = 'data:image/svg+xml;base64,' + btoa(svg);
+    return dataUrl;
+  } catch (error) {
+    console.error('Error creating placeholder image:', error);
+    return '';
+  }
 };
+
+const adjustBrightness = (color: string, percent: number): string => {
+  const num = parseInt(color.replace('#', ''), 16);
+  const r = Math.max(0, Math.min(255, (num >> 16) + percent));
+  const g = Math.max(0, Math.min(255, ((num >> 8) & 0x00FF) + percent));
+  const b = Math.max(0, Math.min(255, (num & 0x0000FF) + percent));
+  return '#' + (0x1000000 + r * 0x10000 + g * 0x100 + b).toString(16).slice(1);
+};
+
 
 const SAMPLE_PRODUCTS: Product[] = [
   {
@@ -175,7 +220,7 @@ export const ProductProvider: React.FC<ProductProviderProps> = ({ children }) =>
   React.useEffect(() => {
     const productsWithImages = SAMPLE_PRODUCTS.map(product => ({
       ...product,
-      hinhAnh: createPlaceholderImage(product.ten, product.danhMuc)
+      hinhAnh: createPlaceholderImage(product.ten, product.danhMuc, product.gia)
     }));
     dispatch({ type: 'SET_PRODUCTS', payload: productsWithImages });
   }, []);
